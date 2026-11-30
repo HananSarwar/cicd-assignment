@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI/CD Assignment</title>
+</head>
+<body>
+
+    <h1>Cloud Computing Lab Assignment 3</h1>
+
+    <h2>Name: Muhammad Hanan Sarwar</h2>
+    <h2>Roll Number: FA23-BSE-069</h2>
+
+    <button onclick="showMessage()">Click Me</button>
+
+    <p id="message"></p>
+
+    <br>
+
+    <input type="text" id="userInput" placeholder="Enter your message">
+
+    <button onclick="submitText()">Submit</button>
+
+    <p id="output"></p>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").innerText =
+                "Hello! CI/CD Pipeline is working.";
+        }
+
+        function submitText() {
+            let text = document.getElementById("userInput").value;
+            document.getElementById("output").innerText = text;
+        }
+    </script>
+
+</body>
+</html>
