@@ -18,12 +18,15 @@ pipeline {
             }
         }
 
-        stage('Start Staging') {
-            steps {
-                echo 'Starting staging website and Selenium'
-                powershell 'wsl docker compose up -d web selenium'
-            }
-        }
+      stage('Start Staging') {
+    steps {
+        echo 'Removing old containers'
+        powershell '''
+            wsl docker rm -f cicd-web selenium-browser 2>$null
+            wsl docker compose up -d web selenium
+        '''
+    }
+}
 
         stage('Test') {
             steps {
